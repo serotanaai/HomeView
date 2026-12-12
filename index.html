@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HomeView">
+  <meta name="description" content="HomeView is a top-floor planner and touch-first home dashboard for an iPad.">
+  <title>HomeView</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%23e0b15a'/%3E%3Cpath d='M16 34 L32 18 L48 34 V48 H16Z' fill='%2314110c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@380;480;560;640&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">HV</div>
+        <div class="brand-name">HomeView</div>
+      </div>
+      <nav class="nav" aria-label="HomeView">
+        <button type="button" class="nav-btn is-active" data-view="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M7 10.5V20h10v-9.5"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="rooms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+          <span>Rooms</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="climate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10 5.5a2 2 0 1 1 4 0V13"/><circle cx="12" cy="16.5" r="3.2"/><path d="M12 4v1.2M9.2 14.2h2"/></svg>
+          <span>Climate</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.8 6.8 7 8 4.2-1.2 7-3.8 7-8V6l-7-3z"/></svg>
+          <span>Security</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3V21M3.5 12h2.2M18.3 12H21M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+      <div class="nav-foot"><i></i>Mock</div>
+    </aside>
+
+    <main class="main">
+      <section id="view-home" class="view active" aria-label="Home">
+        <div id="planner-host"></div>
+        <p id="boot-error" class="boot-error" hidden>HomeView could not start the 3D view. Check the network connection and reload.</p>
+        <p id="floor-summary" class="sr-only"></p>
+        <div class="hud hud-top">
+          <div class="hud-title">
+            <strong>Top floor</strong>
+            <span class="banner">Placeholder plan — drag the outline and rooms into place</span>
+          </div>
+          <div class="hud-actions">
+            <div class="seg" role="group" aria-label="Plan mode">
+              <button type="button" data-mode="look" class="is-active" aria-pressed="true">Look</button>
+              <button type="button" data-mode="arrange" aria-pressed="false">Arrange</button>
+            </div>
+            <button type="button" class="text-btn" id="top-down" data-action="top-down" aria-pressed="false">Top</button>
+          </div>
+        </div>
+        <div id="tools" class="tools" hidden>
+          <div class="tool-block">
+            <h2>Outline</h2>
+            <div class="field-row">
+              <label class="field">Width m
+                <input id="build-width" data-field="width" type="number" min="4" max="80" step="0.1" inputmode="decimal" autocomplete="off">
+              </label>
+              <label class="field">Depth m
+                <input id="build-depth" data-field="depth" type="number" min="3" max="80" step="0.1" inputmode="decimal" autocomplete="off">
+              </label>
+            </div>
+            <label class="field">Rotation off east–west
+              <input id="build-rotation" data-field="rotation" type="number" min="-180" max="180" step="1" inputmode="numeric" autocomplete="off">
+            </label>
+            <p id="size-hint" class="hint"></p>
+            <p class="hint">0° runs east–west. Positive angles turn the long side toward north. The starting plan is about 20°.</p>
+            <div class="seg" role="group" aria-label="Outline shape">
+              <button type="button" data-outline="rectangle" class="is-active">Rectangle</button>
+              <button type="button" data-outline="polygon">Freeform</button>
+            </div>
+            <div class="btn-row" style="margin-top:8px">
+              <button type="button" class="text-btn" id="add-corner" data-action="add-corner">Add corner</button>
+            </div>
+          </div>
+          <div class="tool-block">
+            <h2>Rooms</h2>
+            <div class="chip-row">
+              <button type="button" class="chip" data-add-room="Hallway">Hallway</button>
+              <button type="button" class="chip" data-add-room="Bathroom">Bathroom</button>
+              <button type="button" class="chip" data-add-room="Linen closet">Linen closet</button>
+              <button type="button" class="chip" data-add-room="Room">Room</button>
+            </div>
+          </div>
+          <div class="tool-block">
+            <h2>Devices</h2>
+            <div class="btn-row">
+              <button type="button" class="text-btn" data-action="add-switch">Add light switch</button>
+              <button type="button" class="text-btn" id="repeater-toggle" data-action="toggle-repeater">Remove repeater</button>
+            </div>
+            <p class="hint">One Ezlo hub. Switches can be many. One repeater.</p>
+          </div>
+          <div class="tool-block">
+            <h2>Approximate range</h2>
+            <label class="field">Radius <span id="range-readout">12 m</span>
+              <input id="range-radius" data-field="range" type="range" min="4" max="30" step="0.5" value="12" aria-label="Approximate Z-Wave range in meters">
+            </label>
+            <p class="hint">Rings are marked approximate. They are a planning guide.</p>
+          </div>
+          <div class="tool-block">
+            <h2>Layout file</h2>
+            <div class="btn-row">
+              <button type="button" class="text-btn" data-action="export-layout">Export JSON</button>
+              <button type="button" class="text-btn" data-action="import-layout">Import JSON</button>
+            </div>
+            <p class="hint">Save the export as layouts/top-floor.json when you want it in the repo.</p>
+          </div>
+        </div>
+        <aside id="inspector" class="inspector" hidden aria-live="polite"></aside>
+        <div class="hud hud-bottom">
+          <div class="legend">
+            <div><b id="gesture-hint">Drag to orbit. Pinch to zoom. Tap a room for its lights.</b></div>
+            <div>Grid is 1 m. Gold ring: Ezlo hub. Blue ring: repeater. Both say approximate.</div>
+            <div id="saved-line">Edits stay in this browser.</div>
+          </div>
+          <div class="dock">
+            <div class="zoom-stack">
+              <button type="button" class="icon-btn" data-action="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="icon-btn" data-action="zoom-out" aria-label="Zoom out">−</button>
+            </div>
+            <div class="compass" id="compass" title="North">
+              <div class="compass-rose" id="compass-rose">
+                <span class="c-n">N</span>
+                <span class="c-e">E</span>
+                <span class="c-s">S</span>
+                <span class="c-w">W</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-rooms" class="view" aria-label="Rooms">
+        <div class="view-scroll">
+          <header class="view-header">
+            <p class="eyebrow">Lights</p>
+            <h1>Rooms</h1>
+            <p class="lede">Each tile is a room on the top floor. Switches you place on the plan show up here as lights you can turn on and dim.</p>
+          </header>
+          <div id="rooms-mount" class="rooms-grid"></div>
+        </div>
+      </section>
+
+      <section id="view-climate" class="view" aria-label="Climate">
+        <div class="view-scroll">
+          <header class="view-header">
+            <p class="eyebrow">Comfort</p>
+            <h1>Climate</h1>
+            <p class="lede">A thermostat card on mock readings. The live Honeywell link comes later, through the same device adapter.</p>
+          </header>
+          <div id="climate-mount" class="climate-wrap"></div>
+        </div>
+      </section>
+
+      <section id="view-security" class="view" aria-label="Security">
+        <div class="view-scroll">
+          <header class="view-header">
+            <p class="eyebrow">Watch</p>
+            <h1>Security</h1>
+            <p class="lede">Placeholder cards for cameras and motion sensors. Nothing here is connected yet.</p>
+          </header>
+          <div class="security-grid">
+            <article class="placeholder-card">
+              <span class="tag">Camera</span>
+              <div>
+                <h2>Entry</h2>
+                <p>Placeholder. A camera feed will show here once one is connected.</p>
+              </div>
+            </article>
+            <article class="placeholder-card">
+              <span class="tag">Camera</span>
+              <div>
+                <h2>Yard</h2>
+                <p>Placeholder. A second camera card for a later feed.</p>
+              </div>
+            </article>
+            <article class="placeholder-card">
+              <span class="tag">Motion</span>
+              <div>
+                <h2>Motion sensors</h2>
+                <p>Placeholder. Ring motion sensors will list here when that link exists.</p>
+              </div>
+            </article>
+            <article class="placeholder-card">
+              <span class="tag">Status</span>
+              <div>
+                <h2>System</h2>
+                <p>Placeholder. Armed state and alerts will show here later.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view" aria-label="Settings">
+        <div class="view-scroll">
+          <header class="view-header">
+            <p class="eyebrow">This iPad</p>
+            <h1>Settings</h1>
+            <p class="lede">Range, the layout file, and the device backend. The backend today is a mock that lives in this browser.</p>
+          </header>
+          <div class="settings">
+            <section class="setting-card">
+              <h2>Approximate Z-Wave range</h2>
+              <label class="field">Radius <span id="settings-range-readout">12 m</span>
+                <input id="settings-range" data-field="range" type="range" min="4" max="30" step="0.5" value="12" aria-label="Approximate range in meters">
+              </label>
+              <p>The rings on the plan are labeled approximate. Default is 12 m.</p>
+            </section>
+            <section class="setting-card">
+              <h2>Layout file</h2>
+              <p>The plan is stored in this browser. Export it to keep a copy, or import one. A file committed at layouts/top-floor.json loads when this browser has no saved plan yet.</p>
+              <div class="btn-row">
+                <button type="button" class="text-btn" data-action="export-layout">Export JSON</button>
+                <button type="button" class="text-btn" data-action="import-layout">Import JSON</button>
+                <button type="button" class="text-btn" data-action="reset-layout">Reset plan</button>
+                <button type="button" class="danger-btn" data-action="clear-data">Clear saved data</button>
+              </div>
+            </section>
+            <section class="setting-card">
+              <h2>Device backend</h2>
+              <div class="backend-status">
+                <span>Mock adapter</span>
+                <strong>Running on this iPad</strong>
+              </div>
+              <div class="backend-status">
+                <span>Home Assistant</span>
+                <strong>Not connected yet</strong>
+              </div>
+              <p>Views call snapshot, subscribe, syncLights, setLight, and setClimate. A later adapter can implement those with the Home Assistant REST and WebSocket APIs.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <noscript>HomeView needs JavaScript to show the floor plan and dashboard.</noscript>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/devices.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
